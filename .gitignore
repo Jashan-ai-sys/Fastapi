@@ -1,1 +1,8 @@
 myenv/
+__pycache__/
+*.pyc
+*.db
+.env
+model/
+ml/
+.env

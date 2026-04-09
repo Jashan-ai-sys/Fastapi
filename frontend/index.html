@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Management Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/ui/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Background decorative elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="glass-panel main-header">
+            <div class="header-left">
+                <h1><i class="fa-solid fa-heart-pulse icon-glow"></i> VitalSync</h1>
+                <p>Advanced Patient Analytics</p>
+            </div>
+            
+            <div class="stats-row">
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalPatients">-</span>
+                        <span class="stat-label">Total Patients</span>
+                    </div>
+                </div>
+                <div class="stat-card glass-panel alert-stat">
+                    <div class="stat-icon"><i class="fa-solid fa-weight-scale"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="obeseCount">-</span>
+                        <span class="stat-label">Obesity Alerts</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-glow" id="addPatientBtn">
+                <i class="fa-solid fa-plus"></i> New Patient
+            </button>
+        </header>
+
+        <!-- Filters -->
+        <section class="glass-panel filters-section">
+            <div class="filter-group">
+                <i class="fa-solid fa-location-dot"></i>
+                <input type="text" id="filterCity" placeholder="Filter by City...">
+            </div>
+            <div class="filter-group">
+                <i class="fa-solid fa-venus-mars"></i>
+                <select id="filterGender">
+                    <option value="">All Genders</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <i class="fa-solid fa-notes-medical"></i>
+                <select id="filterVerdict">
+                    <option value="">All Conditions</option>
+                    <option value="Underweight">Underweight</option>
+                    <option value="Normal weight">Normal</option>
+                    <option value="Overweight">Overweight</option>
+                    <option value="Obese">Obese</option>
+                </select>
+            </div>
+            <div class="filter-group sort-group">
+                <i class="fa-solid fa-arrow-down-a-z"></i>
+                <select id="sortBy">
+                    <option value="name">Name</option>
+                    <option value="age">Age</option>
+                    <option value="height">Height</option>
+                    <option value="weight">Weight</option>
+                    <option value="city">City</option>
+                </select>
+                <button id="sortOrderBtn" class="btn btn-icon" data-order="asc">
+                    <i class="fa-solid fa-arrow-up-short-wide"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Loading State -->
+        <div id="loadingIndicator" class="loading-state hidden">
+            <div class="spinner"></div>
+            <p>Syncing data...</p>
+        </div>
+
+        <!-- Patients Grid -->
+        <div class="patients-grid" id="patientsGrid">
+            <!-- Patient cards dynamically inserted here -->
+        </div>
+    </div>
+
+    <!-- Add/Edit Modal (Glassmorphism) -->
+    <div class="modal-overlay" id="patientModal">
+        <div class="glass-panel modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"><i class="fa-solid fa-user-plus"></i> Add Patient</h2>
+                <button class="btn-icon close-btn" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="patientForm">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>ID</label>
+                        <input type="text" id="patientId" required placeholder="e.g. P100">
+                    </div>
+                    <div class="input-group">
+                        <label>Name</label>
+                        <input type="text" id="patientName" required placeholder="Full Name">
+                    </div>
+                    <div class="input-group">
+                        <label>City</label>
+                        <input type="text" id="patientCity" required placeholder="City">
+                    </div>
+                    <div class="input-group">
+                        <label>Age</label>
+                        <input type="number" id="patientAge" required min="1" max="120" placeholder="Years">
+                    </div>
+                    <div class="input-group">
+                        <label>Gender</label>
+                        <select id="patientGender" required>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Height (m)</label>
+                        <input type="number" step="0.01" id="patientHeight" required placeholder="1.75">
+                    </div>
+                    <div class="input-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" step="0.1" id="patientWeight" required placeholder="70.5">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-glow">Save Patient</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/ui/app.js"></script>
+</body>
+</html>
